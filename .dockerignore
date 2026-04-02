@@ -1,0 +1,5 @@
+sample-pics/
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.md

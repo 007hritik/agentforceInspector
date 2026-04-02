@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentforce Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header-title">Agentforce Inspector</h1>
+      <div class="header-right">
+        <div class="header-status" id="connectionStatus">Connecting...</div>
+        <a class="icon-btn" href="https://github.com/007hritik/agentforceInspector" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <button class="icon-btn" id="settingsBtn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a1 1 0 0 0-1 .6L6.22 2.54a5.98 5.98 0 0 0-1.4.8L2.78 2.7a1 1 0 0 0-1.1.2l-.7.7a1 1 0 0 0-.2 1.1l.64 2.04a5.98 5.98 0 0 0-.8 1.4L.6 7A1 1 0 0 0 0 8a1 1 0 0 0 .6 1l1.94.78c.18.5.46.97.8 1.4l-.64 2.04a1 1 0 0 0 .2 1.1l.7.7a1 1 0 0 0 1.1.2l2.04-.64c.43.34.9.62 1.4.8L7 15.4a1 1 0 0 0 1 .6 1 1 0 0 0 1-.6l.78-1.94a5.98 5.98 0 0 0 1.4-.8l2.04.64a1 1 0 0 0 1.1-.2l.7-.7a1 1 0 0 0 .2-1.1l-.64-2.04c.34-.43.62-.9.8-1.4L15.4 9a1 1 0 0 0 .6-1 1 1 0 0 0-.6-1l-1.94-.78a5.98 5.98 0 0 0-.8-1.4l.64-2.04a1 1 0 0 0-.2-1.1l-.7-.7a1 1 0 0 0-1.1-.2l-2.04.64a5.98 5.98 0 0 0-1.4-.8L9 .6A1 1 0 0 0 8 0zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Session Input -->
+    <div class="input-section">
+      <label for="sessionIdInput" class="input-label">Session ID</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="sessionIdInput"
+          class="text-input"
+          placeholder="MessagingSession (0Mw...) or AiAgentSession (UUID)"
+        />
+        <button id="loadBtn" class="btn btn-primary" title="Load conversation data for this Session ID">Load</button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="state-container hidden">
+      <div class="spinner"></div>
+      <p>Loading conversation data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="state-container hidden">
+      <p class="error-text" id="errorMessage"></p>
+      <button id="retryBtn" class="btn btn-secondary" title="Retry loading conversation data">Retry</button>
+    </div>
+
+    <!-- Data Loaded: Metadata + View Switcher -->
+    <div id="dataContainer" class="hidden">
+      <!-- Metadata Bar -->
+      <div class="metadata-bar" id="metadataBar"></div>
+
+      <!-- View Mode Buttons -->
+      <div class="view-mode-bar">
+        <button class="view-btn active" data-view="conversation" title="Chat view with expandable turns and LLM details (Key: 1)">Conversation</button>
+        <button class="view-btn" data-view="timeline" title="Chronological timeline of all events and LLM calls (Key: 2)">Timeline</button>
+        <button class="view-btn" data-view="technical" title="Data tables with sorting, filtering, and metrics (Key: 3)">Technical</button>
+        <div class="view-actions">
+          <button id="refreshBtn" class="icon-btn" title="Reload all conversation data from Salesforce">&#x1F504;</button>
+          <button id="exportBtn" class="icon-btn" title="Export all conversation data (turns, events, metadata) as JSON">&#x1F4E5;</button>
+        </div>
+      </div>
+
+      <!-- View Container -->
+      <div id="viewContainer" class="view-container"></div>
+    </div>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

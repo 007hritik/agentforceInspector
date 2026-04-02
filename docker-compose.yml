@@ -1,0 +1,26 @@
+services:
+  chrome:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "6081:6080"   # noVNC (open http://localhost:6080 in your browser)
+      - "5901:5900"   # VNC (connect with any VNC client)
+    environment:
+      - SCREEN_WIDTH=1920
+      - SCREEN_HEIGHT=1080
+      # Set a URL to open automatically in Chromium:
+      # - START_URL=https://your-org.my.salesforce.com/...
+      # Uncomment to set a VNC password:
+      # - VNC_PASSWORD=secret
+    shm_size: "2g"
+    volumes:
+      # Live-reload: mount extension source so changes reflect on Chrome restart
+      - ./background.js:/ext/agentforce-xray/background.js:ro
+      - ./content.js:/ext/agentforce-xray/content.js:ro
+      - ./manifest.json:/ext/agentforce-xray/manifest.json:ro
+      - ./popup:/ext/agentforce-xray/popup:ro
+      - ./services:/ext/agentforce-xray/services:ro
+      - ./utils:/ext/agentforce-xray/utils:ro
+      - ./views:/ext/agentforce-xray/views:ro
+      - ./icons:/ext/agentforce-xray/icons:ro

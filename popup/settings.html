@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentforce Inspector - Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <!-- Header -->
+    <header class="settings-header">
+      <h1 class="settings-title">Settings</h1>
+      <span class="settings-version">Agentforce Inspector v1.2.0</span>
+    </header>
+
+    <!-- Display Settings -->
+    <section class="settings-section">
+      <h2 class="section-heading">Display</h2>
+      <div class="field-group">
+        <label class="field-label" for="timezoneSelect">Timezone</label>
+        <select id="timezoneSelect" class="field-input field-select"></select>
+        <span class="field-hint">All timestamps in the UI use this timezone</span>
+      </div>
+      <div class="field-actions">
+        <button class="btn btn-primary" id="saveTzBtn" title="Save timezone preference">Save</button>
+        <span class="save-status" id="tzSaveStatus"></span>
+      </div>
+    </section>
+
+    <!-- MCP Configuration -->
+    <section class="settings-section">
+      <h2 class="section-heading">MCP Configuration</h2>
+      <div class="construction-banner">
+        🚧 Under construction — our hamsters are still wiring things up 🐹
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="mcpBaseUrl">Base URL</label>
+        <input type="url" id="mcpBaseUrl" class="field-input" placeholder="https://your-mcp-server.example.com" />
+        <span class="field-hint">The base URL of your MCP server endpoint</span>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="mcpApiKey">API Key</label>
+        <div class="field-input-row">
+          <input type="password" id="mcpApiKey" class="field-input" placeholder="Enter your API key" />
+          <button class="toggle-visibility-btn" id="toggleApiKey" title="Show/hide API key">Show</button>
+        </div>
+        <span class="field-hint">API key for authenticating with the MCP server</span>
+      </div>
+      <div class="field-actions">
+        <button class="btn btn-primary" id="saveSettingsBtn" title="Save MCP base URL and API key">Save Settings</button>
+        <span class="save-status" id="saveStatus"></span>
+      </div>
+    </section>
+
+    <!-- Session -->
+    <section class="settings-section">
+      <h2 class="section-heading">Session</h2>
+      <div class="session-info" id="sessionInfo">
+        <span class="session-label">Connected to:</span>
+        <span class="session-value" id="sessionHost">Checking...</span>
+      </div>
+      <button class="btn btn-danger" id="logoutBtn" title="Clear all stored session data, cookies, and settings">Logout</button>
+      <span class="field-hint">Clears stored session data and cached credentials</span>
+    </section>
+  </div>
+
+  <script src="settings.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+/* Settings page — Atom One Dark theme (matches popup) */
+
+:root {
+  --bg: #282c34;
+  --bg-light: #2c313a;
+  --bg-lighter: #3e4451;
+  --bg-highlight: #4b5263;
+  --border: #3e4451;
+  --text: #bcc2cd;
+  --text-bright: #e6e8ed;
+  --text-mid: #8b95a7;
+  --text-dim: #6b7689;
+  --accent: #61afef;
+  --green: #98c379;
+  --red: #e06c75;
+  --orange: #d19a66;
+  --purple: #c678dd;
+  --cyan: #56b6c2;
+  --radius: 4px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; }
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+.settings-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* Header */
+.settings-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.settings-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.settings-version {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* Sections */
+.settings-section {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.section-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-bright);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 14px;
+}
+
+/* Fields */
+.field-group {
+  margin-bottom: 14px;
+}
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-mid);
+  margin-bottom: 4px;
+}
+.field-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: var(--mono);
+  background: var(--bg);
+  color: var(--text-bright);
+  outline: none;
+}
+.field-input::placeholder { color: var(--text-dim); }
+.field-input:focus { border-color: var(--accent); }
+.field-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238b95a7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+  cursor: pointer;
+}
+.field-select option { background: var(--bg); color: var(--text-bright); }
+.field-input-row {
+  display: flex;
+  gap: 6px;
+}
+.field-input-row .field-input { flex: 1; }
+.field-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+/* Toggle visibility button */
+.toggle-visibility-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-lighter);
+  color: var(--text);
+  font-size: 11px;
+  font-family: var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.toggle-visibility-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Buttons */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font);
+}
+.btn-primary { background: var(--accent); color: #282c34; }
+.btn-primary:hover { background: #528bcc; }
+.btn-danger {
+  background: rgba(224,108,117,.15);
+  color: var(--red);
+  border: 1px solid rgba(224,108,117,.3);
+}
+.btn-danger:hover { background: rgba(224,108,117,.25); }
+
+.field-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.save-status {
+  font-size: 12px;
+  color: var(--green);
+}
+
+/* Session info */
+.session-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+/* Construction banner */
+.construction-banner {
+  text-align: center;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  background: rgba(209,154,102,.12);
+  border: 1px dashed var(--orange);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .2px;
+}
+
+.session-label { color: var(--text-mid); }
+.session-value { color: var(--text-bright); font-weight: 500; }
